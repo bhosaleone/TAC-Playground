@@ -24,6 +24,7 @@
 </nav>
 
 <section class="hero">
+  <canvas id="hero-canvas"></canvas>
   <h1><span>We don't need qubits</span> to beat quantum computers</h1>
   <p class="subtitle">A thermodynamic relaxation on a $0 GPU matches the same resource ratio that Google Sycamore called "quantum supremacy" — and it runs in Python.</p>
   <div class="tagline">◈ Bhosale Paradigm TAC-2026-001 | TGS-2026-001 through TGS-2026-004 ◈</div>
@@ -228,5 +229,12 @@
 </footer>
 
 <script src="js/nav.js"></script>
+<script src="js/hero-visual.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const hero = new HeroVisual('hero-canvas');
+  hero.animate();
+});
+</script>
 </body>
 </html>
