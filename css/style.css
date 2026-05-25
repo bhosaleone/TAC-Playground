@@ -223,7 +223,127 @@ footer {
 .s5-table td, .s5-table th { padding: 0.5rem 0.75rem; }
 .s5-table .highlight { color: var(--accent-green); font-weight: 600; }
 
+/* Reddit-style components */
+.tldr-box {
+  background: var(--bg-card);
+  border-left: 4px solid var(--accent-cyan);
+  border-radius: 0 12px 12px 0;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  font-size: 0.95rem;
+}
+.tldr-box strong { color: var(--accent-cyan); }
+.tldr-box ul { margin: 0.5rem 0 0 1.25rem; color: var(--text-secondary); }
+.tldr-box ul li { margin-bottom: 0.35rem; }
+
+.hook {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-primary);
+  border-left: 3px solid var(--accent-purple);
+  padding: 1rem 1.5rem;
+  margin: 2rem 0;
+  background: rgba(168, 85, 247, 0.05);
+  border-radius: 0 12px 12px 0;
+}
+
+.claim-row { display: flex; gap: 1rem; align-items: flex-start; margin: 1.25rem 0; }
+.claim-row .badge-num {
+  min-width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--gradient-1);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem; color: #000;
+  flex-shrink: 0;
+}
+.claim-row .claim-content { padding-top: 0.35rem; }
+.claim-row .claim-content strong { color: var(--text-primary); }
+.claim-row .claim-content span { color: var(--text-secondary); font-size: 0.9rem; }
+
+.reddit-quote {
+  background: rgba(6, 182, 212, 0.03);
+  border: 1px solid rgba(6, 182, 212, 0.15);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  position: relative;
+  padding-left: 3rem;
+}
+.reddit-quote::before {
+  content: '>';
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  color: var(--accent-cyan);
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.reddit-quote .author {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--accent-cyan);
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+.comparison-card {
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+.comparison-card.classical { background: rgba(239, 68, 68, 0.05); border-color: rgba(239, 68, 68, 0.2); }
+.comparison-card.tac { background: rgba(34, 197, 94, 0.05); border-color: rgba(34, 197, 94, 0.2); }
+.comparison-card h4 { margin-bottom: 0.75rem; }
+.comparison-card.classical h4 { color: var(--accent-red); }
+.comparison-card.tac h4 { color: var(--accent-green); }
+.comparison-card ul { list-style: none; padding: 0; }
+.comparison-card ul li { padding: 0.35rem 0; font-size: 0.9rem; color: var(--text-secondary); border-bottom: 1px solid rgba(255,255,255,0.03); }
+.comparison-card ul li:last-child { border-bottom: none; }
+.comparison-card ul li strong { color: var(--text-primary); }
+
+.honesty-box {
+  background: rgba(251, 191, 36, 0.05);
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+.honesty-box h4 { color: var(--accent-orange); margin-bottom: 0.5rem; }
+.honesty-box p { font-size: 0.9rem; color: var(--text-secondary); }
+
+.repo-links {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 2rem 0;
+}
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+.repo-link.primary { background: var(--accent-cyan); color: #000; }
+.repo-link.primary:hover { background: #67e8f9; }
+.repo-link.secondary { border: 1px solid var(--border); color: var(--text-primary); }
+.repo-link.secondary:hover { border-color: var(--text-secondary); }
+
 @media (max-width: 768px) {
+  .comparison-grid { grid-template-columns: 1fr; }
+  .hook { font-size: 1.1rem; }
+}
   .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--bg-primary); border-bottom: 1px solid var(--border); padding: 0.5rem; }
   .nav-links.open { display: flex; }
   .mobile-toggle { display: block; }
