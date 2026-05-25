@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S5 Crystal — Geometric Hilbert Manifold</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<nav>
+  <div class="nav-brand">◈ TAC Playground</div>
+  <button class="mobile-toggle" id="mobile-toggle">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="playground.html">Playground</a>
+    <a href="supremacy.html">Supremacy</a>
+    <a href="s5-crystal.html">S5 Crystal</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="falsifiability.html">Falsifiability</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="section">
+    <h2>S5 Symmetric <span>Crystal</span></h2>
+    <p style="color: var(--text-secondary);">The symmetric group S5 (120 elements, 7 conjugacy classes, 7 irreps) serves as the organizing symmetry for crystal lattices in Hilbert space. Geometry is the resource. Hardware is the bottleneck.</p>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="value">120</div><div class="label">Group Elements |S₅|</div></div>
+    <div class="stat"><div class="value">7</div><div class="label">Conjugacy Classes & Irreps</div></div>
+    <div class="stat"><div class="value">1+1+4+4+5+5+6</div><div class="label">Irrep Dimensions<br>(sum² = 120 ✓)</div></div>
+    <div class="stat"><div class="value">O(1)</div><div class="label">Parameters<br>(7 weights, any size)</div></div>
+  </div>
+
+  <div class="chart-container">
+    <h3>Hilbert Space Compression</h3>
+    <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">log₁₀(memory in bytes) to represent a quantum state. Classical 2ⁿ vs geometric methods.</p>
+    <canvas id="hilbert-chart" height="300"></canvas>
+  </div>
+
+  <div class="section">
+    <h3>S5 Character Table</h3>
+    <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1rem;">7 irreducible representations × 7 conjugacy classes. First orthogonality relation: Σ|c|·χ_μ·χ_ν = 120·δ_{μν}</p>
+    <div style="overflow-x: auto;">
+      <table class="s5-table">
+        <thead>
+          <tr>
+            <th>Irrep</th><th>Dim</th>
+            <th>1</th><th>(12)</th><th>(12)(34)</th><th>(123)</th><th>(123)(45)</th><th>(1234)</th><th>(12345)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="highlight">trivial</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td class="highlight">sign</td><td>1</td><td>1</td><td>-1</td><td>1</td><td>1</td><td>-1</td><td>-1</td><td>1</td></tr>
+          <tr><td class="highlight">standard</td><td>4</td><td>4</td><td>2</td><td>0</td><td>1</td><td>-1</td><td>0</td><td>-1</td></tr>
+          <tr><td class="highlight">std × sign</td><td>4</td><td>4</td><td>-2</td><td>0</td><td>1</td><td>1</td><td>0</td><td>-1</td></tr>
+          <tr><td class="highlight">5a</td><td>5</td><td>5</td><td>1</td><td>1</td><td>-1</td><td>1</td><td>-1</td><td>0</td></tr>
+          <tr><td class="highlight">5b</td><td>5</td><td>5</td><td>-1</td><td>1</td><td>-1</td><td>-1</td><td>1</td><td>0</td></tr>
+          <tr><td class="highlight">6-dim</td><td>6</td><td>6</td><td>0</td><td>-2</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>How Geometry <span>Compresses</span> Hilbert Space</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon">📐</div>
+        <h3>Geometric Hilbert Manifold</h3>
+        <p>A quantum state is a smooth function on a latent manifold, NOT a vector of 2ⁿ amplitudes. ψ_x = g(φ(x)) where dim(φ) ≪ n.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--accent-cyan);">Compression: 2ⁿ / K(ψ) — at n=1000, d=5: ratio > 10²⁹⁷</p>
+      </div>
+      <div class="card">
+        <div class="icon">💎</div>
+        <h3>S5 Crystal State</h3>
+        <p>State on an S5-symmetric lattice: 7 irrep weights define 2^(120·n_shells) dimensions. At n_shells=10000: 1.2M sites in 7 parameters.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--accent-cyan);">Compression: 2^(120k) / 7 — exponential for any k > 0</p>
+      </div>
+      <div class="card">
+        <div class="icon">♨</div>
+        <h3>TAC Thermodynamic Relaxation</h3>
+        <p>TAC replaces iterative optimization with physical relaxation. θ_{t+1} = θ_t − η·∇E(θ_t) + √(2ηT)·N(0,1). Finds ground state in O(1) steps.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--accent-cyan);">1 S5 crystal = 200 bytes vs 2.6×10³⁷ bytes classical</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>The Aqueduct <span>Principle</span></h2>
+    <blockquote style="border-left: 3px solid var(--accent-cyan); padding: 1rem 1.5rem; margin: 1rem 0; background: var(--bg-card); border-radius: 0 12px 12px 0; color: var(--text-secondary);">
+      "The builders of Naher-e-Ambari did not carry water in ever-larger containers. They shaped the path. BBP does the same for π. Geometry carries precision at zero thermodynamic cost."
+      <footer style="margin-top: 0.5rem; color: var(--accent-cyan);">— Bhosale, 2026</footer>
+    </blockquote>
+  </div>
+
+  <div class="section">
+    <h3 style="margin-bottom: 1rem;">Yottabyte-Scale Analysis</h3>
+    <div style="overflow-x: auto;">
+      <table>
+        <thead>
+          <tr><th>Configuration</th><th>Sites</th><th>Hilbert Dim</th><th>Classical Memory</th><th>TAC+S5 Memory</th><th>Ratio</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1 Shell</td><td>120</td><td>2¹²⁰</td><td>2.6×10³⁷ B</td><td>~200 B</td><td>~10³⁵×</td></tr>
+          <tr><td>10 Shells</td><td>1,200</td><td>2¹²⁰⁰</td><td>>10³⁶¹ B</td><td>~200 B</td><td>>10³⁵⁹×</td></tr>
+          <tr><td>1M Qubit (≈8334 shells)</td><td>1,000,080</td><td>2¹⁰⁶</td><td>Impossible</td><td>~200 B</td><td>∞ (practical)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<footer>
+  S5 Crystal · Geometric Hilbert Manifold · Bhosale GTF 2026
+</footer>
+
+<script src="js/nav.js"></script>
+<script src="js/charts.js"></script>
+<script>document.addEventListener('DOMContentLoaded', initCharts);</script>
+</body>
+</html>

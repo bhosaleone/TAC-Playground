@@ -1,0 +1,70 @@
+{
+  "scaling": [
+    {"dim": 10, "classicalOps": 998, "classicalTime": 0.004133, "tacSteps": 47},
+    {"dim": 10, "classicalOps": 1040, "classicalTime": 0.004214, "tacSteps": 49},
+    {"dim": 10, "classicalOps": 977, "classicalTime": 0.003983, "tacSteps": 46},
+    {"dim": 50, "classicalOps": 5606, "classicalTime": 0.108763, "tacSteps": 55},
+    {"dim": 50, "classicalOps": 5505, "classicalTime": 0.107188, "tacSteps": 54},
+    {"dim": 50, "classicalOps": 5505, "classicalTime": 0.106065, "tacSteps": 54},
+    {"dim": 100, "classicalOps": 11759, "classicalTime": 0.445406, "tacSteps": 58},
+    {"dim": 100, "classicalOps": 11759, "classicalTime": 0.451252, "tacSteps": 58},
+    {"dim": 100, "classicalOps": 11759, "classicalTime": 0.445354, "tacSteps": 58},
+    {"dim": 150, "classicalOps": 18211, "classicalTime": 1.060506, "tacSteps": 60},
+    {"dim": 150, "classicalOps": 18211, "classicalTime": 1.030854, "tacSteps": 60},
+    {"dim": 150, "classicalOps": 17910, "classicalTime": 1.025090, "tacSteps": 59},
+    {"dim": 200, "classicalOps": 24662, "classicalTime": 1.939690, "tacSteps": 61},
+    {"dim": 200, "classicalOps": 24662, "classicalTime": 1.879423, "tacSteps": 61},
+    {"dim": 200, "classicalOps": 24662, "classicalTime": 1.891217, "tacSteps": 61}
+  ],
+  "s5": {
+    "groupSize": 120,
+    "conjugacyClasses": 7,
+    "irreps": [{"dim": 1, "label": "trivial"}, {"dim": 1, "label": "sign"}, {"dim": 4, "label": "standard"}, {"dim": 4, "label": "standard×sign"}, {"dim": 5, "label": "5a"}, {"dim": 5, "label": "5b"}, {"dim": 6, "label": "6-dim"}],
+    "characterTable": [
+      [1, 1, 1, 1, 1, 1, 1],
+      [1, -1, 1, 1, -1, -1, 1],
+      [4, 2, 0, 1, -1, 0, -1],
+      [4, -2, 0, 1, 1, 0, -1],
+      [5, 1, 1, -1, 1, -1, 0],
+      [5, -1, 1, -1, -1, 1, 0],
+      [6, 0, -2, 0, 0, 0, 1]
+    ],
+    "classLabels": ["1", "(12)", "(12)(34)", "(123)", "(123)(45)", "(1234)", "(12345)"]
+  },
+  "roadmap": [
+    {"year": 2026, "qubits": 30, "title": "BBP Geom. Sim. + Qiskit GPU", "t2": "1 μs", "fidelity": 0.999, "desc": "Proof of concept: BBP π extraction, S5 crystal, geometric Hilbert manifold.", "cost": "$0"},
+    {"year": 2027, "qubits": 100, "title": "Photonic Chip v1", "t2": "10 μs", "fidelity": 0.998, "desc": "First KLM photonic chip prototype with Sierpinski waveguide geometry.", "cost": "$10K"},
+    {"year": 2028, "qubits": 1000, "title": "Sierpinski + Penrose", "t2": "100 μs", "fidelity": 0.997, "desc": "Fractal geometry integration for passive error suppression.", "cost": "$50K"},
+    {"year": 2029, "qubits": 10000, "title": "Full 5-Layer Phononic", "t2": "1 ms", "fidelity": 0.996, "desc": "Complete 5-layer geometric decoherence suppression at room temperature.", "cost": "$200K"},
+    {"year": 2030, "qubits": 100000, "title": "Multi-Chip Interconnects", "t2": "10 ms", "fidelity": 0.995, "desc": "Photonic inter-chip interconnects for scalable modular architecture.", "cost": "$1M"},
+    {"year": 2031, "qubits": 1000000, "title": "Geometry-Optimized Array", "t2": "100 ms", "fidelity": 0.995, "desc": "Million-qubit geometry-optimized photonic array — full-stack quantum computer.", "cost": "$10M"}
+  ],
+  "falsifiability": {
+    "total": 22,
+    "categories": [
+      {"name": "BBP π Extraction", "count": 3, "ids": ["BBP-π-001", "BBP-π-002", "BBP-π-003"]},
+      {"name": "Geometric Primitives", "count": 3, "ids": ["GEOM-001", "GEOM-002", "GEOM-003"]},
+      {"name": "Photonic HOM/MZI", "count": 2, "ids": ["HOM-001", "MZI-001"]},
+      {"name": "Bell State", "count": 1, "ids": ["BELL-001"]},
+      {"name": "Grover Search", "count": 2, "ids": ["GROVER-001", "GROVER-002"]},
+      {"name": "QFT Accuracy", "count": 1, "ids": ["QFT-001"]},
+      {"name": "VQE Accuracy", "count": 1, "ids": ["VQE-001"]},
+      {"name": "Phononic Suppression", "count": 2, "ids": ["PHONON-001", "PHONON-002"]},
+      {"name": "Cluster States", "count": 1, "ids": ["CLUSTER-001"]},
+      {"name": "Landauer Limit", "count": 1, "ids": ["LANDAUER-001"]},
+      {"name": "Supremacy", "count": 5, "ids": ["SUPREMACY-001", "SUPREMACY-002", "SUPREMACY-003", "SUPREMACY-004", "SUPREMACY-005"]}
+    ],
+    "keyClaims": [
+      {"id": "BBP-π-001", "claim": "First 20 hex digits of π = 243F6A8885A308D31319"},
+      {"id": "BBP-π-002", "claim": "Memory at n=10^6 < 200 bytes (O(log n))"},
+      {"id": "GEOM-001", "claim": "Sierpinski dimension D_f = log(3)/log(2) to 1e-12 tolerance"},
+      {"id": "BELL-001", "claim": "P(00) + P(11) > 0.95 for Bell state measurement"},
+      {"id": "GROVER-001", "claim": "Amplification > 2.0x over classical 1/N search"},
+      {"id": "VQE-001", "claim": "Chemical accuracy < 1 mHa for H₂ ground state"},
+      {"id": "PHONON-001", "claim": "5-layer phononic suppression > 10^3x at 300K"},
+      {"id": "SUPREMACY-001", "claim": "TAC+S5 mean fidelity > 0.95 on S5 Ising model"},
+      {"id": "SUPREMACY-003", "claim": "XEB: uniform weights ~ 0, peaked weights ~ 1"},
+      {"id": "SUPREMACY-005", "claim": "S5 character orthogonality: Σ|c|·χ² = 120 to 1e-10"}
+    ]
+  }
+}

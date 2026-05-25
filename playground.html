@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAC Playground — Interactive Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <div class="nav-brand">◈ TAC Playground</div>
+  <button class="mobile-toggle" id="mobile-toggle">☰</button>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="playground.html">Playground</a>
+    <a href="supremacy.html">Supremacy</a>
+    <a href="s5-crystal.html">S5 Crystal</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="falsifiability.html">Falsifiability</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="section">
+    <h2>TAC <span>Playground</span></h2>
+    <p style="color: var(--text-secondary);">Click anywhere on the canvas to drop the marble. Watch it relax to the minimum via thermodynamic Langevin dynamics.</p>
+    <p style="font-size: 0.85rem; color: var(--text-secondary);">
+      Cost function: <code style="color: var(--accent-cyan);">F(x,y) = (x−2.5)² + (y+1.5)² + 0.5·x·y</code> &nbsp;|&nbsp; Red ✚ marks the global minimum
+    </p>
+  </div>
+
+  <div class="playground-container">
+    <canvas id="tac-canvas"></canvas>
+    <div class="controls">
+      <div>
+        <label>Relaxation Rate: <span id="rate-val">0.08</span></label>
+        <input type="range" id="rate-slider" min="0.01" max="0.5" step="0.01" value="0.08">
+      </div>
+      <div>
+        <label>Temperature: <span id="temp-val">0.50</span></label>
+        <input type="range" id="temp-slider" min="0" max="2" step="0.05" value="0.5">
+      </div>
+      <button class="btn-primary" id="toggle-btn">▶ Start</button>
+      <button class="btn-secondary" id="reset-btn">↺ Reset</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>How It <span>Works</span></h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="icon">🔵</div>
+        <h3>The Marble</h3>
+        <p>The cyan dot is your state vector. It moves through the 2D cost landscape, always seeking lower energy.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🌊</div>
+        <h3>The Landscape</h3>
+        <p>The cyan glow shows cost — brighter = lower. The bowl shape guides the marble toward the minimum.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🌀</div>
+        <h3>Thermal Noise</h3>
+        <p>Temperature adds random kicks, helping the marble escape local minima. Higher T = more exploration.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⏱</div>
+        <h3>O(1) Convergence</h3>
+        <p>Unlike classical solvers, TAC relaxation steps remain nearly constant regardless of landscape complexity.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  TAC Playground · Virtual TAC Layer · Nano Framework Series
+</footer>
+
+<script src="js/tac-simulator.js"></script>
+<script>
+let sim;
+
+document.addEventListener('DOMContentLoaded', () => {
+  sim = new TACSimulator('tac-canvas');
+  sim.draw();
+
+  const toggleBtn = document.getElementById('toggle-btn');
+  const resetBtn = document.getElementById('reset-btn');
+  const rateSlider = document.getElementById('rate-slider');
+  const tempSlider = document.getElementById('temp-slider');
+  const rateVal = document.getElementById('rate-val');
+  const tempVal = document.getElementById('temp-val');
+
+  toggleBtn.addEventListener('click', () => {
+    sim.toggle();
+    toggleBtn.textContent = sim.running ? '⏸ Pause' : '▶ Start';
+  });
+
+  resetBtn.addEventListener('click', () => {
+    sim.reset();
+    toggleBtn.textContent = '▶ Start';
+  });
+
+  rateSlider.addEventListener('input', () => {
+    const v = parseFloat(rateSlider.value);
+    rateVal.textContent = v.toFixed(2);
+    sim.setRate(v);
+  });
+
+  tempSlider.addEventListener('input', () => {
+    const v = parseFloat(tempSlider.value);
+    tempVal.textContent = v.toFixed(2);
+    sim.setTemp(v);
+  });
+
+  // Nav
+  const toggle = document.getElementById('mobile-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.toggle('open');
+    });
+  }
+  const current = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    if (a.getAttribute('href') === current) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
